@@ -42,6 +42,7 @@
 * [Telegram notifications](guides/telegram-notifications.md)
 * [Store POS](guides/store-pos.md)
 * [Server management settings](guides/server-management-settings.md)
+* [Account security](guides/account-security.md)
 * [Tor](guides/tor.md)
 * [Multiple deployments on one server](guides/multiple-deployments-on-one-server.md)
 * [Healthcheck](guides/healthcheck.md)

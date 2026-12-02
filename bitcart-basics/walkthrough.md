@@ -74,6 +74,8 @@ Store email is the email used to send messages from, and the display email in Bi
 
 Email host, port, login and password are credentials for your SMTP server. Email host shouldn't include any http:// or https:// parts. If your SMTP server requires TLS, turn on SSL/TLS switch.
 
+If your SMTP server is in your local network or on the same server, the server administrator must add it to your [allowed internal hosts](../guides/server-management-settings.md#user-management) first, otherwise the test ping fails and no emails are sent.
+
 When done(you should click save button first), click on Test ping button to see if your setup is working.
 
 Note for gmail SMTP servers, you should enable access by turning on [less secure apps](https://myaccount.google.com/lesssecureapps) (it is still secure, gmail apps aren't the requirement). You might also need to [allow access](https://accounts.google.com/DisplayUnlockCaptcha) on a new account.
@@ -181,6 +183,8 @@ When invoice status changes(Pending->complete, Pending->expired, etc.), notifica
 
 It's up to you how to process that IPN notification. You should also verify that data sent is correct, as theoretically, anyone can send that POST request if they know your IPN handler URL. So, check that sent status is the same as the one got from get invoice request.
 
+Notifications are only sent to public addresses, and redirects are not followed. To send them to a service in your local network or on the same server, the server administrator must add it to the [allowed internal hosts](../guides/server-management-settings.md#allowed-internal-hosts) policy.
+
 Invoices statuses can be one of the following:
 
 * Pending (in progress)
@@ -213,8 +217,12 @@ On this page you can configure your notification providers, to later connect the
 Supported information:
 
 * Notification provider name for display
-* Provider to use, you can choose of many available ones
+* Provider to use: Telegram, Discord, Slack, Pushover, Simplepush, Matrix (matrix.org accounts) or E-Mail
 * Provider options, differing from provider to provider
+
+E-Mail sends notifications to your account's email address, through the email server settings of the store they are about. It has no options, but the store needs [email settings](#stores) configured.
+
+Notification providers created with a provider which is no longer supported are kept, but shown with an error and not used. Edit them to use one of the supported providers.
 
 ![Notification providers page](../.gitbook/assets/notifications.png)
 

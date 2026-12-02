@@ -2,7 +2,7 @@
 
 Templates in Bitcart use the Jinja syntax and are rendered by a separate service using [MiniJinja](https://github.com/mitsuhiko/minijinja). It supports most Jinja2 features, see the [differences](#differences-from-jinja2).
 
-There are currently 4 different templates you able to customize in Bitcart: `notification`, `product`, `shop` and `lightning_description`. Plus you are able to create custom-named templates for use with our future scripting language.
+There are currently 4 different templates you able to customize in Bitcart: `notification`, `product`, `shop` and `lightning_description`. Plus you are able to create custom-named templates for use with our future scripting language. Server administrators can also customize the [account emails](#account-emails).
 
 Check the example templates [here](../examples/templates.md)
 
@@ -18,9 +18,9 @@ Bitcart refuses to save a template with a syntax error and shows the line and th
 
 If a saved template fails while rendering, Bitcart sends the message with the default template:
 
-* `notification`, `merchant_refund_notify` and `syncinfo` are sent to you, with the error added to the message.
-* Messages to your customers use the default template, and the error is sent to you separately through your notification providers, or by email if none of them delivers it. You get at most one error message per template per store per hour.
-* Customer emails also get an extra line from the `fallback_note` template, in case the default left out something the customer needed. You can customize that template too.
+- `notification`, `merchant_refund_notify` and `syncinfo` are sent to you, with the error added to the message.
+- Messages to your customers use the default template, and the error is sent to you separately through your notification providers, or by email if none of them delivers it. You get at most one error message per template per store per hour.
+- Customer emails also get an extra line from the `fallback_note` template, in case the default left out something the customer needed. You can customize that template too.
 
 Each error includes the template name, the failing line and the error message.
 
@@ -32,10 +32,10 @@ By default the test uses generated data, with text like `sample name`. You can e
 
 These make a template fail with an error, which you will see when testing it:
 
-* `'%s' % value`, use `'%s' | format(value)` instead
-* macro `varargs`
-* the `wordwrap` filter
-* `|length` on an undefined value
+- `'%s' % value`, use `'%s' | format(value)` instead
+- macro `varargs`
+- the `wordwrap` filter
+- `|length` on an undefined value
 
 Dictionaries are always ordered by key: `{'b': 1, 'a': 2}` prints `a` first, and loops over a dictionary go in key order.
 
@@ -69,8 +69,8 @@ Notification template is used when building the message to be sent via all confi
 
 The are two variables passed:
 
-* `store`, containing the store this notification belongs to
-* `invoice`, containing the invoice that has been paid
+- `store`, containing the store this notification belongs to
+- `invoice`, containing the invoice that has been paid
 
 You can use those two variables to build whatever message that fits the best for you.
 
@@ -88,8 +88,8 @@ Shop template is used when building the base message for a successful payment as
 
 The are two variables passed:
 
-* `store` is the store the invoice is associated with
-* `products` is a list of already rendered individual product's templates
+- `store` is the store the invoice is associated with
+- `products` is a list of already rendered individual product's templates
 
 You can use this template to provide some design for the order confirmation message sent to the buyer.
 
@@ -116,9 +116,9 @@ Product template is used when building the message for each individual product. 
 
 There are 3 variables passed:
 
-* `store` is the store the product is associated with
-* `product` is the current product being processed
-* `quantity` is the quantity the customer has selected to buy
+- `store` is the store the product is associated with
+- `product` is the current product being processed
+- `quantity` is the quantity the customer has selected to buy
 
 Note that, you can configure different templates for each product, or use the same template for all products.
 
@@ -141,9 +141,9 @@ Lightning description template is used when building the description of a Lightn
 
 There are 3 variables passed:
 
-* `store` is the store the invoice is associated with
-* `invoice` is the invoice being created
-* `product` is the first product of the invoice, if it has any
+- `store` is the store the invoice is associated with
+- `invoice` is the invoice being created
+- `product` is the first product of the invoice, if it has any
 
 The result is cut to 639 bytes, the most a Lightning invoice can hold. It is only rendered when a Lightning payment method is created.
 
@@ -154,3 +154,17 @@ The default template is the following:
 ```
 
 An up-to-date version can always be found at this [link](https://github.com/bitcart/bitcart/blob/master/api/templates/defaults/lightning_description.j2)
+
+### Account emails
+
+These emails are sent to users of your instance through the server email settings. To customize one, create a template on the templates page, then select it for that email in **Global templates** in [server policies](server-management-settings.md#policies).
+
+| Template                   | Sent when                                                                                                                                  | Variables                                              |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| `verifyemail`              | a user registers or asks for a new verification email                                                                                      | `email`, `code`, `link`                                |
+| `forgotpassword`           | a user requests a password reset                                                                                                           | `email`, `code`, `link`                                |
+| `superuser_password_reset` | a superuser without two-factor authentication requests a password reset, see [account security](account-security.md#server-administrators) | `email`, `command`                                     |
+| `security_change`          | the password was changed, two-factor authentication was turned on or off, or a security key was added or removed                           | `email`, `change` (a sentence describing what changed) |
+| `wrong_tfa_code`           | wrong two-factor codes were entered, at most once an hour                                                                                  | `email`                                                |
+
+The default templates can be found [here](https://github.com/bitcart/bitcart/tree/master/api/templates/defaults).

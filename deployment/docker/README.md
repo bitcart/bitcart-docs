@@ -50,3 +50,21 @@ There are also quite a few settings related to configuring coins in Bitcart. Eac
 * `COIN_SERVER` configures the daemon to use exact server you specify instead of connecting to many servers at once. For example `export BNB_SERVER=https://bsc-dataseed.binance.org` For btc-based coins, you can set up your own [ElectrumX](https://github.com/spesmilo/electrumx) or [Fulcrum](https://github.com/cculianu/Fulcrum) server with your own full node. For eth-based coins, server is your full node's RPC url.
 
 For the complete list of configuration settings you can use (to e.g. open some ports, change networks used or anything else), check out full configuration description at [bitcart-docker github](https://github.com/bitcart/bitcart-docker/blob/master/README.md#configuration).
+
+## Admin commands
+
+`admin.sh` in the `bitcart-docker` directory runs common administration tasks on the server. Run it without arguments to see all commands. For example, to set a new password for a user:
+
+```bash
+./admin.sh reset-password you@example.com
+```
+
+It asks for the new password twice, or reads it from standard input. The user is logged out everywhere. Superusers without two-factor authentication use it to reset a forgotten password, see [account security](../../guides/account-security.md#server-administrators).
+
+## Redis
+
+Redis runs without network access, the backend and worker connect to it through a unix socket. To inspect it, connect through the socket (the container name starts with `compose-` unless you changed `NAME`):
+
+```bash
+docker exec -it compose-redis-1 redis-cli -s /run/redis/redis.sock
+```

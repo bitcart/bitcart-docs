@@ -28,6 +28,12 @@ Note that, when editing user, it is not possible to view their existing password
 
 It is because, Bitcart is secure and doesn't store plain text passwords. Only hashed passwords are stored.
 
+When editing a user, leave the password empty to keep their current one. A new password must be at least 8 characters long.
+
+In **Allowed internal hosts** you can list hosts in your local network or on this server which the user's stores can use as email servers, and which their wallets can open lightning channels to. Add them by name or IP, optionally with a port, for example `mail.lan:587`. By default only public addresses are allowed. For webhooks and plugins, see the [allowed internal hosts](#allowed-internal-hosts) policy.
+
+If a superuser without two-factor authentication forgets their password, see [account security](account-security.md#server-administrators).
+
 ![Edit user](../.gitbook/assets/edit_user.png)
 
 You can click on the switch to make someone a superuser or make someone a regular user instead.
@@ -103,6 +109,23 @@ When enabled, your instance will check github for new Bitcart releases, and disp
 ### Allow access to configurator for unauthorized users
 
 By default it is on. When enabled, users can access `https://admin.yourbitcart.ai/configurator`, and deploy their instance from there via the [Configurator](../deployment/configurator.md).
+
+### Captcha
+
+You can protect login, registration, password reset and email verification forms with [hCaptcha](https://www.hcaptcha.com) or [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/). Choose the provider and enter the site key and secret key from its dashboard.
+
+Restrict where your site key can be used in the provider's dashboard:
+
+* hCaptcha: enable the domain allowlist in the site settings and add the domains you open the admin panel on. Without it, tokens solved on any website with your site key are accepted.
+* Cloudflare Turnstile: list only the domains you open the admin panel on in the widget's hostnames, and remove `localhost` from it if it was added during setup.
+
+### Allowed internal hosts
+
+By default, Bitcart connects only to public addresses when sending webhooks ([notification URLs](../bitcart-basics/walkthrough.md#notification-url)) and from plugins, like the [Lightning Network + plugin](lightning-network-plus.md). Add the hosts in your local network or on this server you want to use there, by name or IP, optionally with a port, for example `n8n:5678` or `192.168.1.5`. Ranges (CIDR) aren't supported. Changes apply immediately.
+
+Anyone can make your server send webhooks to these hosts, even without an account if a store allows anonymous invoices, so add the port too.
+
+Store email servers and lightning peers aren't covered by this policy, they are allowed per user in [user management](#user-management).
 
 ## Store policies
 

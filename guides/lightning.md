@@ -46,6 +46,8 @@ As your Bitcart daemons are standalone lightning nodes, you will need to open li
 
 From the lightning management page, you will see your lightning balance, your node id, list of open channels, and you will be able to close, force-close or open new channels.
 
+When opening a channel, enter the peer as `node_id@host:port`. The port can be left out, 9735 is used then. If gossip is turned off for your node (the default, see `BTC_LIGHTNING_GOSSIP`), the node id alone is enough. Peers in your local network or on the same server can only be used after the server administrator adds them to your [allowed internal hosts](server-management-settings.md#user-management).
+
 You can also pay lightning invoices from that page via your node.
 
 ## Lightning checkout

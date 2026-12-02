@@ -19,6 +19,10 @@ Channels and liquidity are still managed on your node, Bitcart only creates invo
 
 Connection URLs are checked for format only when you save the wallet. If Bitcart can't reach your node afterwards, the wallet is marked with an error, and the reason is in the server logs.
 
+{% hint style="info" %}
+Bitcart connects only to public addresses by default. If your node is in your local network or on the same server (like the `10.0.0.1` examples below), the server administrator must add it to the [allowed internal hosts](server-management-settings.md#allowed-internal-hosts) policy first, for example `10.0.0.1:3010`. This needs Bitcart 0.11.2.0 and Lightning Network + 1.1.1 or newer.
+{% endhint %}
+
 ## Core Lightning
 
 ### Enable CLNRest

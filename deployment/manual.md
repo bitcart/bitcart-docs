@@ -132,6 +132,8 @@ BITCART_CRYPTOS=btc,ltc
 EOF
 ```
 
+Redis is configured with `REDIS_URL`, by default `redis://127.0.0.1:6379/0`. It accepts `redis://host:port/db`, `rediss://host:port/db` for TLS, or `unix:///absolute/path/to/redis.sock?db=0` for a unix socket.
+
 Apply database migrations:
 
 ```bash
